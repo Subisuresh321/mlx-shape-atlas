@@ -1,0 +1,6 @@
+model,precision,params_M,prefill_512_ms,prefill_iqr_ms,prefill_tok_s,decode_m1_tok_s,decode_m1_iqr_ms,peak_gb
+A_m3_good,fp16,496.31,223.91,0.08,2286.6,70.1,0.045,1.461
+B_bad_headdim256,fp16,496.31,238.52,0.84,2146.6,68.9,0.028,1.461
+C_bad_unaligned,fp16,492.34,233.04,0.11,2197.0,67.1,0.087,1.419
+A_m3_good,4bit_gs64,496.31,245.72,0.15,2083.7,197.2,0.005,1.461
+B_bad_headdim256,4bit_gs64,496.31,255.43,0.21,2004.5,191.2,0.002,1.461
