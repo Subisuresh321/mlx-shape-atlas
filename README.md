@@ -41,9 +41,9 @@ python3 shape_lint.py --hidden-size 1434 --intermediate-size 5504 --vocab-size 5
 
 ## Visual Atlas
 
-| Batch-Size Kernel Switchover | 2D `K × N` Throughput Heat-Maps |
-| --- | --- |
-|  |  |
+| Batch-Size Kernel Switchover | 2D `K x N` Throughput Heat-Maps |
+| :---: | :---: |
+| ![M Switchover](figures/e1_m_switch_cliffs.png) | ![2D Heatmaps](figures/e1_heatmaps_2d.png) |
 
 ---
 
