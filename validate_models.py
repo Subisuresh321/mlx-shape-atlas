@@ -102,7 +102,6 @@ def bench_runs(fn, n=7, warmup=2):
 
 
 def eval_model(name, cfg, quantize_4bit=False):
-    mx.reset_peak_memory()
     model = TinyDecoder(**cfg)
     model.set_dtype(mx.float16)
     mx.eval(model.parameters())
@@ -111,6 +110,10 @@ def eval_model(name, cfg, quantize_4bit=False):
     if quantize_4bit:
         nn.quantize(model, group_size=64, bits=4)
         mx.eval(model.parameters())
+
+    # Reset after quantization so peak_gb measures inference, not transient fp16 build
+    mx.clear_cache()
+    mx.reset_peak_memory()
 
     precision = "4bit_gs64" if quantize_4bit else "fp16"
     prefill_len = 512

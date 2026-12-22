@@ -74,7 +74,7 @@ def lint_config(cfg, bits=4, group_size=64):
     if bits == 6 and group_size == 32:
         score -= 10
         findings.append(
-            ("WARN", "6-bit with group_size=32 showed ~13-19% lower M=1 decode BW than gs=64/128 on M3 (-10 pts)")
+            ("WARN", "6-bit with group_size=32 added +14.4% M=1 decode latency vs gs=64 on M3 (-10 pts)")
         )
 
     score = max(0, min(100, score))

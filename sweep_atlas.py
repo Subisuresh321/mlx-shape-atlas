@@ -128,7 +128,7 @@ def time_qmm_once(M, K, N, bits, gs, dtype=mx.float16, pool_cache=None):
     else:
         pool, nbytes = make_qpool(N, K, bits, gs, dtype=dtype)
 
-    sub_pool = pool if M <= 32 else pool[: min(2, len(pool))]
+    sub_pool = pool if M <= 65 else pool[: min(2, len(pool))]
     x = mx.random.normal((M, K)).astype(dtype)
     mx.eval(x)
 
@@ -153,7 +153,7 @@ def time_qmm_once(M, K, N, bits, gs, dtype=mx.float16, pool_cache=None):
 
 
 def time_dense_once(M, K, N, dtype=mx.float16):
-    flush = M <= 16
+    flush = M <= 65
     pool, nbytes = make_dense_pool(K, N, dtype=dtype, flush_cache=flush)
     a = mx.random.normal((M, K)).astype(dtype)
     mx.eval(a)
