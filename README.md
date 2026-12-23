@@ -69,6 +69,3 @@ python3 shape_lint.py --hidden-size 1434 --intermediate-size 5504 --vocab-size 5
 * **Throughput only:** End-to-end validation uses random-weight decoders to isolate shape effects; it does not evaluate model accuracy.
 * **Head-count coupling:** Holding `hidden_size=1024` and `GQA=4` fixed for `B_bad_headdim256` reduces head count (`n_q=4, n_kv=1`), which also lowers head-level parallelism across 8 GPU cores alongside SDPA prefill routing.
 
-## License
-
-MIT
